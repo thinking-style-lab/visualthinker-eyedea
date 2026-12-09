@@ -1,0 +1,1835 @@
+{
+  "meta": {
+    "title": "思考方法診断",
+    "version": "0.2.0",
+    "language": "ja",
+    "totalQuestions": 60,
+    "scoredQuestions": 58,
+    "estimatedMinutes": "6〜8",
+    "iconSet": {
+      "name": "Tabler Icons (outline)",
+      "version": "3.54.0",
+      "license": "MIT",
+      "url": "https://tabler.io/icons"
+    },
+    "illustrationSets": [
+      {
+        "name": "Loose Drawing",
+        "url": "https://loosedrawing.com/",
+        "terms": "https://loosedrawing.com/terms/",
+        "note": "商用・アプリ利用可、加工可、クレジット不要（リンク掲載は歓迎）。素材自体の再配布・販売は不可。"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "axis": "visual_text",
+      "title": "第1部",
+      "subtitle": "見て考える？言葉で考える？",
+      "negativePole": "visual",
+      "positivePole": "text"
+    },
+    {
+      "part": 2,
+      "axis": "object_spatial",
+      "title": "第2部",
+      "subtitle": "具体と抽象、どちらで考える？",
+      "negativePole": "object",
+      "positivePole": "spatial",
+      "_definition": "物体＝具体（形のある物を立体で思い描く・頭の中で回す・機械の動きがわかる・デッサン）／空間＝抽象（図や流れ図で考える・関係や構造を組み立てる）"
+    }
+  ],
+  "scale": {
+    "points": 7,
+    "labels": [
+      "とても近い",
+      "近い",
+      "やや近い",
+      "どちらとも言えない",
+      "やや近い",
+      "近い",
+      "とても近い"
+    ],
+    "note": "左端=左の選択肢にとても近い、右端=右の選択肢にとても近い。真ん中=どちらとも言えない。"
+  },
+  "scoring": {
+    "perQuestion": "回答位置 index(0〜6, 左から) → raw = index - 3。左側に表示した選択肢のpoleが軸のnegativePoleなら score = raw、そうでなければ score = -raw。scoreは -3(negativePole寄り)〜+3(positivePole寄り)。",
+    "axisScore": "その軸の scored=true の問題の score の平均（-3〜+3）。",
+    "visualText": {
+      "levels": [
+        {
+          "id": "visual_strong",
+          "max": -1.5,
+          "label": "ビジュアルシンカー"
+        },
+        {
+          "id": "visual_lean",
+          "max": -0.5,
+          "label": "ビジュアルシンカーより"
+        },
+        {
+          "id": "balanced",
+          "max": 0.5,
+          "label": "どちらの考え方も持っています",
+          "exclusiveMax": true
+        },
+        {
+          "id": "text_lean",
+          "max": 1.5,
+          "label": "テキストシンカーより",
+          "exclusiveMax": true
+        },
+        {
+          "id": "text_strong",
+          "max": 3.0,
+          "label": "テキストシンカー"
+        }
+      ],
+      "rule": "平均 m について: m <= -1.5 → visual_strong / -1.5 < m <= -0.5 → visual_lean / -0.5 < m < 0.5 → balanced / 0.5 <= m < 1.5 → text_lean / m >= 1.5 → text_strong",
+      "typeThresholds": {
+        "visualMax": -0.5,
+        "textMin": 0.5,
+        "_note": "16タイプの判定。m <= visualMax → ビジュアル / m >= textMin → テキスト / その間 → 両方（寄っているほうを前に書く）"
+      }
+    },
+    "objectSpatial": {
+      "rule": "平均 s について: s <= -0.5 → object / s >= 0.5 → spatial / それ以外 → both",
+      "subtypes": {
+        "object": "物体型（具体）",
+        "spatial": "空間型（抽象）",
+        "both": "物体・空間どちらも使う"
+      },
+      "thresholds": {
+        "objectMax": -0.5,
+        "spatialMin": 0.5,
+        "_note": "s <= objectMax → object / s >= spatialMin → spatial / それ以外 → both"
+      },
+      "subtypeShort": {
+        "object": "物体",
+        "spatial": "空間",
+        "both": "物体・空間"
+      }
+    },
+    "thresholdsAreProvisional": true
+  },
+  "resultDisplay": {
+    "visual_strong": "あなたは「{subtypeShort}-ビジュアルシンカー」タイプです",
+    "visual_lean": "あなたは「{subtypeShort}-ビジュアルシンカー寄り」タイプです",
+    "balanced": "あなたは「バランス」タイプです",
+    "text_lean": "あなたは「テキストシンカー寄り」タイプです",
+    "text_strong": "あなたは「テキストシンカー」タイプです",
+    "subtypeLineForNonVisual": "映像で考えるときは「{subtype}」の傾向があります",
+    "note": "見出しの「」の中がタイプ名。visual_strong / visual_lean のときは {subtypeShort}（物体・空間・物体・空間）を入れる。balanced / text_* のときは入れず、subtypeLineForNonVisual を補足として1行表示する。"
+  },
+  "resultTexts_DRAFT": {
+    "visual_strong": "考えるとき、まず映像や図が頭の中で動き出すタイプ。全体をパッとつかむのが得意です。",
+    "visual_lean": "映像で考えることが多めですが、言葉でも整理できるタイプです。",
+    "balanced": "場面に合わせて、映像と言葉を使い分けられるタイプです。",
+    "text_lean": "言葉で考えることが多めですが、映像も手がかりにできるタイプです。",
+    "text_strong": "考えるとき、頭の中で言葉が流れるタイプ。筋道を立てて説明するのが得意です。",
+    "object": "形のある物を、手に取れるような立体として思い描きます（具体）。頭の中で物を回したり、機械の動きを想像したりできます。",
+    "spatial": "関係や流れを、図や流れ図のような形でとらえます（抽象）。",
+    "both": "具体的な物の立体イメージと、抽象的な図の両方を使い分けます。"
+  },
+  "qualityChecks": {
+    "consistency": "scored=false で checkOf を持つ問題は得点に入れない。score(check) と score(checkOf の問題) の差の絶対値が 4 以上のものが1つでもあれば、結果画面に「途中で答えがゆれていたかもしれません。もう一度ためすと、より正確になります」と控えめに表示する。",
+    "middleOveruse": "全回答のうち真ん中（index=3）が50%以上なら「『どちらとも言えない』が多めでした」と控えめに表示する。",
+    "thresholds": {
+      "consistencyMinDiff": 4,
+      "middleOveruseRatio": 0.5
+    },
+    "messages": {
+      "consistency": "途中で答えがゆれていたかもしれません。もう一度ためすと、より正確になります",
+      "middleOveruse": "「どちらとも言えない」が多めでした"
+    }
+  },
+  "questions": [
+    {
+      "id": "P1-01",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "道を覚えるとき",
+      "options": [
+        {
+          "text": "景色や目印で覚える",
+          "pole": "visual",
+          "icon": "loosedrawing-1783",
+          "iconFile": "illustrations/loosedrawing/1783.png",
+          "sourceAruaru": [
+            "V-051"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1783/"
+        },
+        {
+          "text": "「2つ目を右」と言葉で覚える",
+          "pole": "text",
+          "icon": "loosedrawing-1884",
+          "iconFile": "illustrations/loosedrawing/1884.png",
+          "sourceAruaru": [
+            "T-051"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1884/"
+        }
+      ],
+      "order": 1
+    },
+    {
+      "id": "P1-02",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "説明書を開いたら",
+      "options": [
+        {
+          "text": "まず図を見る",
+          "pole": "visual",
+          "icon": "loosedrawing-1628",
+          "iconFile": "illustrations/loosedrawing/1628.png",
+          "sourceAruaru": [
+            "V-019"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1628/"
+        },
+        {
+          "text": "まず文章を読む",
+          "pole": "text",
+          "icon": "loosedrawing-869",
+          "iconFile": "illustrations/loosedrawing/869.png",
+          "sourceAruaru": [
+            "T-018"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/869/"
+        }
+      ],
+      "order": 2
+    },
+    {
+      "id": "P1-03",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "人を思い出すとき",
+      "options": [
+        {
+          "text": "顔や服装が浮かぶ",
+          "pole": "visual",
+          "icon": "loosedrawing-1313",
+          "iconFile": "illustrations/loosedrawing/1313.png",
+          "sourceAruaru": [
+            "V-001"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1313/"
+        },
+        {
+          "text": "名前や所属が浮かぶ",
+          "pole": "text",
+          "icon": "loosedrawing-258",
+          "iconFile": "illustrations/loosedrawing/258.png",
+          "sourceAruaru": [
+            "T-001"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/258/"
+        }
+      ],
+      "order": 3
+    },
+    {
+      "id": "P1-04",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "考えごとをしているとき",
+      "options": [
+        {
+          "text": "頭の中で映像が動いている",
+          "pole": "visual",
+          "icon": "loosedrawing-1435",
+          "iconFile": "illustrations/loosedrawing/1435.png",
+          "sourceAruaru": [
+            "V-041"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1435/"
+        },
+        {
+          "text": "頭の中で言葉が流れている",
+          "pole": "text",
+          "icon": "loosedrawing-1571",
+          "iconFile": "illustrations/loosedrawing/1571.png",
+          "sourceAruaru": [
+            "T-041"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1571/"
+        }
+      ],
+      "order": 4
+    },
+    {
+      "id": "P1-05",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "考えを整理するとき",
+      "options": [
+        {
+          "text": "丸や矢印を描く",
+          "pole": "visual",
+          "icon": "loosedrawing-1627",
+          "iconFile": "illustrations/loosedrawing/1627.png",
+          "sourceAruaru": [
+            "V-048"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1627/"
+        },
+        {
+          "text": "箇条書きにする",
+          "pole": "text",
+          "icon": "loosedrawing-1415",
+          "iconFile": "illustrations/loosedrawing/1415.png",
+          "sourceAruaru": [
+            "T-046"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1415/"
+        }
+      ],
+      "order": 5
+    },
+    {
+      "id": "P1-06",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "わかりやすい説明は",
+      "options": [
+        {
+          "text": "図や動画での説明",
+          "pole": "visual",
+          "icon": "loosedrawing-743",
+          "iconFile": "illustrations/loosedrawing/743.png",
+          "sourceAruaru": [
+            "V-012"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/743/"
+        },
+        {
+          "text": "文章での説明",
+          "pole": "text",
+          "icon": "loosedrawing-1624",
+          "iconFile": "illustrations/loosedrawing/1624.png",
+          "sourceAruaru": [
+            "T-026"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1624/"
+        }
+      ],
+      "order": 6
+    },
+    {
+      "id": "P1-07",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "ノートを取ると",
+      "options": [
+        {
+          "text": "矢印や図が多くなる",
+          "pole": "visual",
+          "icon": "loosedrawing-742",
+          "iconFile": "illustrations/loosedrawing/742.png",
+          "sourceAruaru": [
+            "V-011"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/742/"
+        },
+        {
+          "text": "文章できれいにまとまる",
+          "pole": "text",
+          "icon": "loosedrawing-1404",
+          "iconFile": "illustrations/loosedrawing/1404.png",
+          "sourceAruaru": [
+            "T-011"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1404/"
+        }
+      ],
+      "order": 7
+    },
+    {
+      "id": "P1-08",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "小説を読んでいると",
+      "options": [
+        {
+          "text": "場面が映像で浮かぶ",
+          "pole": "visual",
+          "icon": "loosedrawing-1150",
+          "iconFile": "illustrations/loosedrawing/1150.png",
+          "sourceAruaru": [
+            "V-022"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1150/"
+        },
+        {
+          "text": "言い回しを味わっている",
+          "pole": "text",
+          "icon": "loosedrawing-797",
+          "iconFile": "illustrations/loosedrawing/797.png",
+          "sourceAruaru": [
+            "T-022"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/797/"
+        }
+      ],
+      "order": 8
+    },
+    {
+      "id": "P1-09",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "映画を観たあと残るのは",
+      "options": [
+        {
+          "text": "印象的なシーン",
+          "pole": "visual",
+          "icon": "loosedrawing-960",
+          "iconFile": "illustrations/loosedrawing/960.png",
+          "sourceAruaru": [
+            "V-008"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/960/"
+        },
+        {
+          "text": "印象的なセリフ",
+          "pole": "text",
+          "icon": "loosedrawing-1879",
+          "iconFile": "illustrations/loosedrawing/1879.png",
+          "sourceAruaru": [
+            "T-006"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1879/"
+        }
+      ],
+      "order": 9
+    },
+    {
+      "id": "P1-10",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "待ち合わせ場所は",
+      "options": [
+        {
+          "text": "写真で教えてほしい",
+          "pole": "visual",
+          "icon": "loosedrawing-692",
+          "iconFile": "illustrations/loosedrawing/692.png",
+          "sourceAruaru": [
+            "V-082"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/692/"
+        },
+        {
+          "text": "住所や文章で教えてほしい",
+          "pole": "text",
+          "icon": "loosedrawing-455",
+          "iconFile": "illustrations/loosedrawing/455.png",
+          "sourceAruaru": [
+            "T-057"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/455/"
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "P1-11",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "暗記するとき",
+      "options": [
+        {
+          "text": "色分けして覚える",
+          "pole": "visual",
+          "icon": "loosedrawing-1401",
+          "iconFile": "illustrations/loosedrawing/1401.png",
+          "sourceAruaru": [
+            "V-014"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1401/"
+        },
+        {
+          "text": "声に出して覚える",
+          "pole": "text",
+          "icon": "loosedrawing-1967",
+          "iconFile": "illustrations/loosedrawing/1967.png",
+          "sourceAruaru": [
+            "T-014"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1967/"
+        }
+      ],
+      "order": 11
+    },
+    {
+      "id": "P1-12",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "道を聞かれたら",
+      "options": [
+        {
+          "text": "地図を描きたくなる",
+          "pole": "visual",
+          "icon": "loosedrawing-701",
+          "iconFile": "illustrations/loosedrawing/701.png",
+          "sourceAruaru": [
+            "V-034"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/701/"
+        },
+        {
+          "text": "言葉で説明したくなる",
+          "pole": "text",
+          "icon": "loosedrawing-1883",
+          "iconFile": "illustrations/loosedrawing/1883.png",
+          "sourceAruaru": [
+            "T-060"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1883/"
+        }
+      ],
+      "order": 12
+    },
+    {
+      "id": "P1-13",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "文字だけの資料を渡されたら",
+      "options": [
+        {
+          "text": "図にまとめ直したくなる",
+          "pole": "visual",
+          "icon": "loosedrawing-1641",
+          "iconFile": "illustrations/loosedrawing/1641.png",
+          "sourceAruaru": [
+            "V-021",
+            "V-025"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1641/"
+        },
+        {
+          "text": "そのまま読み進める",
+          "pole": "text",
+          "icon": "loosedrawing-859",
+          "iconFile": "illustrations/loosedrawing/859.png",
+          "sourceAruaru": [
+            "T-021"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/859/"
+        }
+      ],
+      "order": 13
+    },
+    {
+      "id": "P1-14",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "物をしまうとき",
+      "options": [
+        {
+          "text": "見える場所に置いておきたい",
+          "pole": "visual",
+          "icon": "loosedrawing-1411",
+          "iconFile": "illustrations/loosedrawing/1411.png",
+          "sourceAruaru": [
+            "V-064",
+            "V-065"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1411/"
+        },
+        {
+          "text": "決まった場所にしまいたい",
+          "pole": "text",
+          "icon": "loosedrawing-448",
+          "iconFile": "illustrations/loosedrawing/448.png",
+          "sourceAruaru": [
+            "T-065"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/448/"
+        }
+      ],
+      "order": 14
+    },
+    {
+      "id": "P1-15",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "パソコンでファイルを探すとき",
+      "options": [
+        {
+          "text": "見た目やアイコンで探す",
+          "pole": "visual",
+          "icon": "loosedrawing-549",
+          "iconFile": "illustrations/loosedrawing/549.png",
+          "sourceAruaru": [
+            "V-066"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/549/"
+        },
+        {
+          "text": "名前で検索する",
+          "pole": "text",
+          "icon": "loosedrawing-ic001",
+          "iconFile": "illustrations/loosedrawing/ic001.png",
+          "sourceAruaru": [
+            "T-066"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/ic001/"
+        }
+      ],
+      "order": 15
+    },
+    {
+      "id": "P1-16",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "やることの管理は",
+      "options": [
+        {
+          "text": "ボードやカレンダーで見る",
+          "pole": "visual",
+          "icon": "loosedrawing-805",
+          "iconFile": "illustrations/loosedrawing/805.png",
+          "sourceAruaru": [
+            "V-061"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/805/"
+        },
+        {
+          "text": "To-Doリストに書く",
+          "pole": "text",
+          "icon": "loosedrawing-1416",
+          "iconFile": "illustrations/loosedrawing/1416.png",
+          "sourceAruaru": [
+            "T-061"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1416/"
+        }
+      ],
+      "order": 16
+    },
+    {
+      "id": "P1-17",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "作業を始めるとき",
+      "options": [
+        {
+          "text": "完成形をイメージする",
+          "pole": "visual",
+          "icon": "loosedrawing-1838",
+          "iconFile": "illustrations/loosedrawing/1838.png",
+          "sourceAruaru": [
+            "V-062"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1838/"
+        },
+        {
+          "text": "手順を決める",
+          "pole": "text",
+          "icon": "loosedrawing-745",
+          "iconFile": "illustrations/loosedrawing/745.png",
+          "sourceAruaru": [
+            "T-062"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/745/"
+        }
+      ],
+      "order": 17
+    },
+    {
+      "id": "P1-18",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "新しいやり方を覚えるなら",
+      "options": [
+        {
+          "text": "一度やって見せてほしい",
+          "pole": "visual",
+          "icon": "loosedrawing-1750",
+          "iconFile": "illustrations/loosedrawing/1750.png",
+          "sourceAruaru": [
+            "V-063"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1750/"
+        },
+        {
+          "text": "手順書を読みたい",
+          "pole": "text",
+          "icon": "loosedrawing-798",
+          "iconFile": "illustrations/loosedrawing/798.png",
+          "sourceAruaru": [
+            "T-063"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/798/"
+        }
+      ],
+      "order": 18
+    },
+    {
+      "id": "P1-19",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "企画を考えるとき",
+      "options": [
+        {
+          "text": "ラフスケッチから入る",
+          "pole": "visual",
+          "icon": "loosedrawing-1213",
+          "iconFile": "illustrations/loosedrawing/1213.png",
+          "sourceAruaru": [
+            "V-067"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1213/"
+        },
+        {
+          "text": "タイトルや文章から入る",
+          "pole": "text",
+          "icon": "loosedrawing-1403",
+          "iconFile": "illustrations/loosedrawing/1403.png",
+          "sourceAruaru": [
+            "T-067"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1403/"
+        }
+      ],
+      "order": 19
+    },
+    {
+      "id": "P1-20",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "アイデアが浮かぶとき",
+      "options": [
+        {
+          "text": "絵や映像で浮かぶ",
+          "pole": "visual",
+          "icon": "loosedrawing-1572",
+          "iconFile": "illustrations/loosedrawing/1572.png",
+          "sourceAruaru": [
+            "V-071"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1572/"
+        },
+        {
+          "text": "言葉やフレーズで浮かぶ",
+          "pole": "text",
+          "icon": "loosedrawing-1373",
+          "iconFile": "illustrations/loosedrawing/1373.png",
+          "sourceAruaru": [
+            "T-071"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1373/"
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "P1-21",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "人に話しているとき",
+      "options": [
+        {
+          "text": "身振り手振りが大きくなる",
+          "pole": "visual",
+          "icon": "loosedrawing-1918",
+          "iconFile": "illustrations/loosedrawing/1918.png",
+          "sourceAruaru": [
+            "V-031",
+            "V-033"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1918/"
+        },
+        {
+          "text": "「まず」「次に」と順に話す",
+          "pole": "text",
+          "icon": "loosedrawing-1744",
+          "iconFile": "illustrations/loosedrawing/1744.png",
+          "sourceAruaru": [
+            "T-032"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1744/"
+        }
+      ],
+      "order": 21
+    },
+    {
+      "id": "P1-22",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "言葉が出てこないとき",
+      "options": [
+        {
+          "text": "形や見た目で説明する",
+          "pole": "visual",
+          "icon": "loosedrawing-1916",
+          "iconFile": "illustrations/loosedrawing/1916.png",
+          "sourceAruaru": [
+            "V-037"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1916/"
+        },
+        {
+          "text": "別の言葉で言い換える",
+          "pole": "text",
+          "icon": "loosedrawing-1423",
+          "iconFile": "illustrations/loosedrawing/1423.png",
+          "sourceAruaru": [
+            "T-031"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1423/"
+        }
+      ],
+      "order": 22
+    },
+    {
+      "id": "P1-23",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "話し合いが混乱したら",
+      "options": [
+        {
+          "text": "図に書き出したくなる",
+          "pole": "visual",
+          "icon": "loosedrawing-741",
+          "iconFile": "illustrations/loosedrawing/741.png",
+          "sourceAruaru": [
+            "V-035"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/741/"
+        },
+        {
+          "text": "要点を一言でまとめたくなる",
+          "pole": "text",
+          "icon": "loosedrawing-1537",
+          "iconFile": "illustrations/loosedrawing/1537.png",
+          "sourceAruaru": [
+            "T-039"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1537/"
+        }
+      ],
+      "order": 23
+    },
+    {
+      "id": "P1-24",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "抽象的な話を聞くとき",
+      "options": [
+        {
+          "text": "例や絵がほしい",
+          "pole": "visual",
+          "icon": "loosedrawing-1422",
+          "iconFile": "illustrations/loosedrawing/1422.png",
+          "sourceAruaru": [
+            "V-040"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1422/"
+        },
+        {
+          "text": "言葉だけでもついていける",
+          "pole": "text",
+          "icon": "loosedrawing-1684",
+          "iconFile": "illustrations/loosedrawing/1684.png",
+          "sourceAruaru": [
+            "T-038"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1684/"
+        }
+      ],
+      "order": 24
+    },
+    {
+      "id": "C-01",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": false,
+      "checkOf": "P1-02",
+      "prompt": "家具を組み立てるとき",
+      "options": [
+        {
+          "text": "完成図を見ながら進める",
+          "pole": "visual",
+          "icon": "loosedrawing-744",
+          "iconFile": "illustrations/loosedrawing/744.png",
+          "sourceAruaru": [
+            "V-019"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/744/"
+        },
+        {
+          "text": "書かれた手順を順に読む",
+          "pole": "text",
+          "icon": "loosedrawing-796",
+          "iconFile": "illustrations/loosedrawing/796.png",
+          "sourceAruaru": [
+            "T-018"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/796/"
+        }
+      ],
+      "order": 25
+    },
+    {
+      "id": "P1-25",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "答えを出すとき",
+      "options": [
+        {
+          "text": "直感で先にわかる",
+          "pole": "visual",
+          "icon": "loosedrawing-1562",
+          "iconFile": "illustrations/loosedrawing/1562.png",
+          "sourceAruaru": [
+            "V-045"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1562/"
+        },
+        {
+          "text": "理由を積み上げて出す",
+          "pole": "text",
+          "icon": "loosedrawing-1833",
+          "iconFile": "illustrations/loosedrawing/1833.png",
+          "sourceAruaru": [
+            "T-045",
+            "T-043"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1833/"
+        }
+      ],
+      "order": 26
+    },
+    {
+      "id": "P1-26",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "物事を理解するとき",
+      "options": [
+        {
+          "text": "まず全体がパッと見える",
+          "pole": "visual",
+          "icon": "loosedrawing-914",
+          "iconFile": "illustrations/loosedrawing/914.png",
+          "sourceAruaru": [
+            "V-044"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/914/"
+        },
+        {
+          "text": "細かい部分から積み上げる",
+          "pole": "text",
+          "icon": "loosedrawing-870",
+          "iconFile": "illustrations/loosedrawing/870.png",
+          "sourceAruaru": [
+            "T-044"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/870/"
+        }
+      ],
+      "order": 27
+    },
+    {
+      "id": "P1-27",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "暗算するとき",
+      "options": [
+        {
+          "text": "数字を頭の中で「見る」",
+          "pole": "visual",
+          "icon": "loosedrawing-1623",
+          "iconFile": "illustrations/loosedrawing/1623.png",
+          "sourceAruaru": [
+            "V-050"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1623/"
+        },
+        {
+          "text": "数字を頭の中で「読み上げる」",
+          "pole": "text",
+          "icon": "loosedrawing-1739",
+          "iconFile": "illustrations/loosedrawing/1739.png",
+          "sourceAruaru": [
+            "T-048"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1739/"
+        }
+      ],
+      "order": 28
+    },
+    {
+      "id": "P1-28",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "暗証番号を覚えるなら",
+      "options": [
+        {
+          "text": "押す指の形で覚える",
+          "pole": "visual",
+          "icon": "loosedrawing-1168",
+          "iconFile": "illustrations/loosedrawing/1168.png",
+          "sourceAruaru": [
+            "V-004"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1168/"
+        },
+        {
+          "text": "語呂合わせで覚える",
+          "pole": "text",
+          "icon": "loosedrawing-1966",
+          "iconFile": "illustrations/loosedrawing/1966.png",
+          "sourceAruaru": [
+            "T-003"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1966/"
+        }
+      ],
+      "order": 29
+    },
+    {
+      "id": "P1-29",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "夢を思い出すと",
+      "options": [
+        {
+          "text": "映像やシーンが残っている",
+          "pole": "visual",
+          "icon": "loosedrawing-1029",
+          "iconFile": "illustrations/loosedrawing/1029.png",
+          "sourceAruaru": [
+            "V-076"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1029/"
+        },
+        {
+          "text": "どんな話だったかが残っている",
+          "pole": "text",
+          "icon": "loosedrawing-1177",
+          "iconFile": "illustrations/loosedrawing/1177.png",
+          "sourceAruaru": [
+            "T-076"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1177/"
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "P1-30",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "気持ちを整理するとき",
+      "options": [
+        {
+          "text": "色や天気にたとえる",
+          "pole": "visual",
+          "icon": "loosedrawing-496",
+          "iconFile": "illustrations/loosedrawing/496.png",
+          "sourceAruaru": [
+            "V-091"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/496/"
+        },
+        {
+          "text": "言葉に書き出す",
+          "pole": "text",
+          "icon": "loosedrawing-628",
+          "iconFile": "illustrations/loosedrawing/628.png",
+          "sourceAruaru": [
+            "T-091"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/628/"
+        }
+      ],
+      "order": 31
+    },
+    {
+      "id": "P1-31",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "相手の気持ちを読むとき",
+      "options": [
+        {
+          "text": "表情や態度から読む",
+          "pole": "visual",
+          "icon": "loosedrawing-1325",
+          "iconFile": "illustrations/loosedrawing/1325.png",
+          "sourceAruaru": [
+            "V-092"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1325/"
+        },
+        {
+          "text": "言葉の内容から読む",
+          "pole": "text",
+          "icon": "loosedrawing-1748",
+          "iconFile": "illustrations/loosedrawing/1748.png",
+          "sourceAruaru": [
+            "T-092"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1748/"
+        }
+      ],
+      "order": 32
+    },
+    {
+      "id": "P1-32",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "嫌なことを思い出すと",
+      "options": [
+        {
+          "text": "場面が映像でよみがえる",
+          "pole": "visual",
+          "icon": "loosedrawing-1576",
+          "iconFile": "illustrations/loosedrawing/1576.png",
+          "sourceAruaru": [
+            "V-095"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1576/"
+        },
+        {
+          "text": "言われた言葉がくり返される",
+          "pole": "text",
+          "icon": "loosedrawing-1683",
+          "iconFile": "illustrations/loosedrawing/1683.png",
+          "sourceAruaru": [
+            "T-095"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1683/"
+        }
+      ],
+      "order": 33
+    },
+    {
+      "id": "P1-33",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "メッセージを返すとき",
+      "options": [
+        {
+          "text": "スタンプや写真で返したい",
+          "pole": "visual",
+          "icon": "loosedrawing-1170",
+          "iconFile": "illustrations/loosedrawing/1170.png",
+          "sourceAruaru": [
+            "V-026"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1170/"
+        },
+        {
+          "text": "文章できちんと返したい",
+          "pole": "text",
+          "icon": "loosedrawing-550",
+          "iconFile": "illustrations/loosedrawing/550.png",
+          "sourceAruaru": [
+            "T-064"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/550/"
+        }
+      ],
+      "order": 34
+    },
+    {
+      "id": "P1-34",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "レシピを選ぶなら",
+      "options": [
+        {
+          "text": "写真や動画つき",
+          "pole": "visual",
+          "icon": "loosedrawing-1720",
+          "iconFile": "illustrations/loosedrawing/1720.png",
+          "sourceAruaru": [
+            "V-082"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1720/"
+        },
+        {
+          "text": "分量と手順が文章で",
+          "pole": "text",
+          "icon": "loosedrawing-799",
+          "iconFile": "illustrations/loosedrawing/799.png",
+          "sourceAruaru": [
+            "T-081"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/799/"
+        }
+      ],
+      "order": 35
+    },
+    {
+      "id": "P1-35",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "時計なら",
+      "options": [
+        {
+          "text": "アナログが見やすい",
+          "pole": "visual",
+          "icon": "loosedrawing-449",
+          "iconFile": "illustrations/loosedrawing/449.png",
+          "sourceAruaru": [
+            "V-085"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/449/"
+        },
+        {
+          "text": "デジタルが見やすい",
+          "pole": "text",
+          "icon": "loosedrawing-1842",
+          "iconFile": "illustrations/loosedrawing/1842.png",
+          "sourceAruaru": [
+            "T-083"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1842/"
+        }
+      ],
+      "order": 36
+    },
+    {
+      "id": "C-02",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": false,
+      "checkOf": "P1-04",
+      "prompt": "ぼんやり考えごとをしているとき",
+      "options": [
+        {
+          "text": "映像や図が浮かんでいる",
+          "pole": "visual",
+          "icon": "loosedrawing-940",
+          "iconFile": "illustrations/loosedrawing/940.png",
+          "sourceAruaru": [
+            "V-041"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/940/"
+        },
+        {
+          "text": "独り言のように言葉が流れている",
+          "pole": "text",
+          "icon": "loosedrawing-1561",
+          "iconFile": "illustrations/loosedrawing/1561.png",
+          "sourceAruaru": [
+            "T-041"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1561/"
+        }
+      ],
+      "order": 37
+    },
+    {
+      "id": "P1-36",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "待ち時間には",
+      "options": [
+        {
+          "text": "周りの景色や人を眺める",
+          "pole": "visual",
+          "icon": "loosedrawing-1779",
+          "iconFile": "illustrations/loosedrawing/1779.png",
+          "sourceAruaru": [
+            "V-089"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1779/"
+        },
+        {
+          "text": "何か文字を読む",
+          "pole": "text",
+          "icon": "loosedrawing-795",
+          "iconFile": "illustrations/loosedrawing/795.png",
+          "sourceAruaru": [
+            "T-089"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/795/"
+        }
+      ],
+      "order": 38
+    },
+    {
+      "id": "P1-37",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "好きなパズルは",
+      "options": [
+        {
+          "text": "ジグソーや間違い探し",
+          "pole": "visual",
+          "icon": "loosedrawing-1687",
+          "iconFile": "illustrations/loosedrawing/1687.png",
+          "sourceAruaru": [
+            "V-087"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1687/"
+        },
+        {
+          "text": "クロスワードや言葉遊び",
+          "pole": "text",
+          "icon": "loosedrawing-612",
+          "iconFile": "illustrations/loosedrawing/612.png",
+          "sourceAruaru": [
+            "T-088"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/612/"
+        }
+      ],
+      "order": 39
+    },
+    {
+      "id": "P1-38",
+      "part": 1,
+      "axis": "visual_text",
+      "scored": true,
+      "prompt": "部屋の広さを聞くと",
+      "options": [
+        {
+          "text": "広さが目に浮かぶ",
+          "pole": "visual",
+          "icon": "loosedrawing-1047",
+          "iconFile": "illustrations/loosedrawing/1047.png",
+          "sourceAruaru": [
+            "V-055"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1047/"
+        },
+        {
+          "text": "「何畳」の数字でつかむ",
+          "pole": "text",
+          "icon": "loosedrawing-1847",
+          "iconFile": "illustrations/loosedrawing/1847.png",
+          "sourceAruaru": [
+            "T-055"
+          ],
+          "iconSource": "https://loosedrawing.com/illust/1847/"
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "P2-01",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "頭の中のイメージは",
+      "options": [
+        {
+          "text": "手でさわれそうな立体として浮かぶ",
+          "pole": "object",
+          "icon": "loosedrawing-1659",
+          "iconFile": "illustrations/loosedrawing/1659.png",
+          "iconSource": "https://loosedrawing.com/illust/1659/"
+        },
+        {
+          "text": "線や矢印でつながった図として浮かぶ",
+          "pole": "spatial",
+          "icon": "loosedrawing-992",
+          "iconFile": "illustrations/loosedrawing/992.png",
+          "iconSource": "https://loosedrawing.com/illust/992/"
+        }
+      ],
+      "order": 41
+    },
+    {
+      "id": "P2-02",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "絵を描くなら",
+      "options": [
+        {
+          "text": "目の前のものをそっくりに描きたい",
+          "pole": "object",
+          "icon": "loosedrawing-1402",
+          "iconFile": "illustrations/loosedrawing/1402.png",
+          "iconSource": "https://loosedrawing.com/illust/1402/"
+        },
+        {
+          "text": "考えどうしの関係を図にまとめたい",
+          "pole": "spatial",
+          "icon": "loosedrawing-1410",
+          "iconFile": "illustrations/loosedrawing/1410.png",
+          "iconSource": "https://loosedrawing.com/illust/1410/"
+        }
+      ],
+      "order": 42
+    },
+    {
+      "id": "P2-03",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "頭の中で得意なのは",
+      "options": [
+        {
+          "text": "物をいろいろな向きから眺めること",
+          "pole": "object",
+          "icon": "loosedrawing-1214",
+          "iconFile": "illustrations/loosedrawing/1214.png",
+          "iconSource": "https://loosedrawing.com/illust/1214/"
+        },
+        {
+          "text": "手順の流れを図に組み立てること",
+          "pole": "spatial",
+          "icon": "loosedrawing-1820",
+          "iconFile": "illustrations/loosedrawing/1820.png",
+          "iconSource": "https://loosedrawing.com/illust/1820/"
+        }
+      ],
+      "order": 43
+    },
+    {
+      "id": "P2-04",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "機械を見ると",
+      "options": [
+        {
+          "text": "中の部品がどう動くのかを想像する",
+          "pole": "object",
+          "icon": "loosedrawing-681",
+          "iconFile": "illustrations/loosedrawing/681.png",
+          "iconSource": "https://loosedrawing.com/illust/681/"
+        },
+        {
+          "text": "ほかとのつながりや役割を考える",
+          "pole": "spatial",
+          "icon": "loosedrawing-888",
+          "iconFile": "illustrations/loosedrawing/888.png",
+          "iconSource": "https://loosedrawing.com/illust/888/"
+        }
+      ],
+      "order": 44
+    },
+    {
+      "id": "P2-05",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "物の仕組みを知りたいときは",
+      "options": [
+        {
+          "text": "分解して中を見てみたい",
+          "pole": "object",
+          "icon": "loosedrawing-465",
+          "iconFile": "illustrations/loosedrawing/465.png",
+          "iconSource": "https://loosedrawing.com/illust/465/"
+        },
+        {
+          "text": "仕組みを図にした解説を見たい",
+          "pole": "spatial",
+          "icon": "loosedrawing-1737",
+          "iconFile": "illustrations/loosedrawing/1737.png",
+          "iconSource": "https://loosedrawing.com/illust/1737/"
+        }
+      ],
+      "order": 45
+    },
+    {
+      "id": "P2-06",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "説明がわかりやすいのは",
+      "options": [
+        {
+          "text": "本物を手に取って確かめる",
+          "pole": "object",
+          "icon": "loosedrawing-1035",
+          "iconFile": "illustrations/loosedrawing/1035.png",
+          "iconSource": "https://loosedrawing.com/illust/1035/"
+        },
+        {
+          "text": "図やチャートで示してもらう",
+          "pole": "spatial",
+          "icon": "loosedrawing-990",
+          "iconFile": "illustrations/loosedrawing/990.png",
+          "iconSource": "https://loosedrawing.com/illust/990/"
+        }
+      ],
+      "order": 46
+    },
+    {
+      "id": "P2-07",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "考えをまとめるとき",
+      "options": [
+        {
+          "text": "実際にある物や例で考える",
+          "pole": "object",
+          "icon": "loosedrawing-331",
+          "iconFile": "illustrations/loosedrawing/331.png",
+          "iconSource": "https://loosedrawing.com/illust/331/"
+        },
+        {
+          "text": "骨組みを図に書き出す",
+          "pole": "spatial",
+          "icon": "loosedrawing-1405",
+          "iconFile": "illustrations/loosedrawing/1405.png",
+          "iconSource": "https://loosedrawing.com/illust/1405/"
+        }
+      ],
+      "order": 47
+    },
+    {
+      "id": "P2-08",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "興味がわくのは",
+      "options": [
+        {
+          "text": "時計や機械の中身",
+          "pole": "object",
+          "icon": "loosedrawing-1924",
+          "iconFile": "illustrations/loosedrawing/1924.png",
+          "iconSource": "https://loosedrawing.com/illust/1924/"
+        },
+        {
+          "text": "会社や社会のしくみ",
+          "pole": "spatial",
+          "icon": "loosedrawing-1406",
+          "iconFile": "illustrations/loosedrawing/1406.png",
+          "iconSource": "https://loosedrawing.com/illust/1406/"
+        }
+      ],
+      "order": 48
+    },
+    {
+      "id": "P2-09",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "計画を立てるとき",
+      "options": [
+        {
+          "text": "当日の場面を細かく想像する",
+          "pole": "object",
+          "icon": "loosedrawing-1855",
+          "iconFile": "illustrations/loosedrawing/1855.png",
+          "iconSource": "https://loosedrawing.com/illust/1855/"
+        },
+        {
+          "text": "やることを流れ図にする",
+          "pole": "spatial",
+          "icon": "loosedrawing-1413",
+          "iconFile": "illustrations/loosedrawing/1413.png",
+          "iconSource": "https://loosedrawing.com/illust/1413/"
+        }
+      ],
+      "order": 49
+    },
+    {
+      "id": "P2-10",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "好きなパズルは",
+      "options": [
+        {
+          "text": "立体パズルや知恵の輪",
+          "pole": "object",
+          "icon": "loosedrawing-1822",
+          "iconFile": "illustrations/loosedrawing/1822.png",
+          "iconSource": "https://loosedrawing.com/illust/1822/"
+        },
+        {
+          "text": "線をつないで道筋を作るパズル",
+          "pole": "spatial",
+          "icon": "loosedrawing-993",
+          "iconFile": "illustrations/loosedrawing/993.png",
+          "iconSource": "https://loosedrawing.com/illust/993/"
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "P2-11",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "料理をするとき",
+      "options": [
+        {
+          "text": "食材の形や切り方を思い描く",
+          "pole": "object",
+          "icon": "loosedrawing-1846",
+          "iconFile": "illustrations/loosedrawing/1846.png",
+          "iconSource": "https://loosedrawing.com/illust/1846/"
+        },
+        {
+          "text": "作業の順番を先に考える",
+          "pole": "spatial",
+          "icon": "loosedrawing-1181",
+          "iconFile": "illustrations/loosedrawing/1181.png",
+          "iconSource": "https://loosedrawing.com/illust/1181/"
+        }
+      ],
+      "order": 51
+    },
+    {
+      "id": "P2-12",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "アイデアを形にするなら",
+      "options": [
+        {
+          "text": "まず試作品を作ってみる",
+          "pole": "object",
+          "icon": "loosedrawing-1928",
+          "iconFile": "illustrations/loosedrawing/1928.png",
+          "iconSource": "https://loosedrawing.com/illust/1928/"
+        },
+        {
+          "text": "まず概念図を描いてみる",
+          "pole": "spatial",
+          "icon": "loosedrawing-1412",
+          "iconFile": "illustrations/loosedrawing/1412.png",
+          "iconSource": "https://loosedrawing.com/illust/1412/"
+        }
+      ],
+      "order": 52
+    },
+    {
+      "id": "P2-13",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "覚えるときは",
+      "options": [
+        {
+          "text": "実物の姿とセットで覚える",
+          "pole": "object",
+          "icon": "loosedrawing-1658",
+          "iconFile": "illustrations/loosedrawing/1658.png",
+          "iconSource": "https://loosedrawing.com/illust/1658/"
+        },
+        {
+          "text": "関係図にまとめて覚える",
+          "pole": "spatial",
+          "icon": "loosedrawing-1414",
+          "iconFile": "illustrations/loosedrawing/1414.png",
+          "iconSource": "https://loosedrawing.com/illust/1414/"
+        }
+      ],
+      "order": 53
+    },
+    {
+      "id": "P2-14",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "理科で好きだったのは",
+      "options": [
+        {
+          "text": "手を動かす実験",
+          "pole": "object",
+          "icon": "loosedrawing-1689",
+          "iconFile": "illustrations/loosedrawing/1689.png",
+          "iconSource": "https://loosedrawing.com/illust/1689/"
+        },
+        {
+          "text": "法則や関係を図で整理すること",
+          "pole": "spatial",
+          "icon": "loosedrawing-1629",
+          "iconFile": "illustrations/loosedrawing/1629.png",
+          "iconSource": "https://loosedrawing.com/illust/1629/"
+        }
+      ],
+      "order": 54
+    },
+    {
+      "id": "P2-15",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "組み立て説明書で頼りにするのは",
+      "options": [
+        {
+          "text": "完成品の立体図",
+          "pole": "object",
+          "icon": "loosedrawing-1923",
+          "iconFile": "illustrations/loosedrawing/1923.png",
+          "iconSource": "https://loosedrawing.com/illust/1923/"
+        },
+        {
+          "text": "作業の流れ図",
+          "pole": "spatial",
+          "icon": "loosedrawing-1183",
+          "iconFile": "illustrations/loosedrawing/1183.png",
+          "iconSource": "https://loosedrawing.com/illust/1183/"
+        }
+      ],
+      "order": 55
+    },
+    {
+      "id": "P2-16",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "得意なのは",
+      "options": [
+        {
+          "text": "デッサンやスケッチ",
+          "pole": "object",
+          "icon": "loosedrawing-1219",
+          "iconFile": "illustrations/loosedrawing/1219.png",
+          "iconSource": "https://loosedrawing.com/illust/1219/"
+        },
+        {
+          "text": "図表やチャートづくり",
+          "pole": "spatial",
+          "icon": "loosedrawing-1839",
+          "iconFile": "illustrations/loosedrawing/1839.png",
+          "iconSource": "https://loosedrawing.com/illust/1839/"
+        }
+      ],
+      "order": 56
+    },
+    {
+      "id": "P2-17",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "建物を見ると",
+      "options": [
+        {
+          "text": "柱や梁の組み方を立体で想像する",
+          "pole": "object",
+          "icon": "loosedrawing-1941",
+          "iconFile": "illustrations/loosedrawing/1941.png",
+          "iconSource": "https://loosedrawing.com/illust/1941/"
+        },
+        {
+          "text": "部屋どうしの関係を図で想像する",
+          "pole": "spatial",
+          "icon": "loosedrawing-887",
+          "iconFile": "illustrations/loosedrawing/887.png",
+          "iconSource": "https://loosedrawing.com/illust/887/"
+        }
+      ],
+      "order": 57
+    },
+    {
+      "id": "P2-18",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "道具を選ぶとき",
+      "options": [
+        {
+          "text": "手に持ったときの形や重さを想像する",
+          "pole": "object",
+          "icon": "loosedrawing-466",
+          "iconFile": "illustrations/loosedrawing/466.png",
+          "iconSource": "https://loosedrawing.com/illust/466/"
+        },
+        {
+          "text": "作業全体の中での役割を考える",
+          "pole": "spatial",
+          "icon": "loosedrawing-1215",
+          "iconFile": "illustrations/loosedrawing/1215.png",
+          "iconSource": "https://loosedrawing.com/illust/1215/"
+        }
+      ],
+      "order": 58
+    },
+    {
+      "id": "P2-19",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "話を聞いてイメージするのは",
+      "options": [
+        {
+          "text": "登場する物や人の姿",
+          "pole": "object",
+          "icon": "loosedrawing-1180",
+          "iconFile": "illustrations/loosedrawing/1180.png",
+          "iconSource": "https://loosedrawing.com/illust/1180/"
+        },
+        {
+          "text": "出来事どうしのつながり",
+          "pole": "spatial",
+          "icon": "loosedrawing-1738",
+          "iconFile": "illustrations/loosedrawing/1738.png",
+          "iconSource": "https://loosedrawing.com/illust/1738/"
+        }
+      ],
+      "order": 59
+    },
+    {
+      "id": "P2-20",
+      "part": 2,
+      "axis": "object_spatial",
+      "scored": true,
+      "prompt": "ニュースを理解するとき",
+      "options": [
+        {
+          "text": "その場の光景を思い浮かべる",
+          "pole": "object",
+          "icon": "loosedrawing-1935",
+          "iconFile": "illustrations/loosedrawing/1935.png",
+          "iconSource": "https://loosedrawing.com/illust/1935/"
+        },
+        {
+          "text": "原因と結果の関係を整理する",
+          "pole": "spatial",
+          "icon": "loosedrawing-850",
+          "iconFile": "illustrations/loosedrawing/850.png",
+          "iconSource": "https://loosedrawing.com/illust/850/"
+        }
+      ],
+      "order": 60
+    }
+  ]
+}

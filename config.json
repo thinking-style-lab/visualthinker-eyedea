@@ -1,0 +1,6 @@
+{
+  "_note": "実験用の設定。endpoint に Google Apps Script のウェブアプリURLを入れると、回答とアンケートがスプレッドシートに記録される（空なら送信しない）。studyId が期の名前で、スプレッドシートではこの名前のタブに記録される（例：デモ期 → 1期 → 2期）。",
+  "ui": "dots7",
+  "endpoint": "https://script.google.com/macros/s/AKfycbxEhfIiey6ZKXc2BEJ0nZQHkuK0OLSJ_eTBaGelCTqWoDt3QAqBknhIkeUVWdl5MibejQ/exec",
+  "studyId": "test_26.12"
+}
